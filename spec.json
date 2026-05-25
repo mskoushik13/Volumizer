@@ -1,0 +1,361 @@
+{
+  "tables": {
+    "categories": {
+      "columns": {
+        "category_id": {
+          "strategy": "sequence"
+        },
+        "category_name": {
+          "parameters": {
+            "provider": "word"
+          },
+          "provider": "word",
+          "strategy": "faker",
+          "max_length": 100
+        },
+        "description": {
+          "parameters": {
+            "provider": "sentence"
+          },
+          "provider": "sentence",
+          "strategy": "faker",
+          "max_length": 255
+        }
+      },
+      "row_count": 27
+    },
+    "users": {
+      "columns": {
+        "user_id": {
+          "strategy": "sequence"
+        },
+        "username": {
+          "parameters": {
+            "provider": "user_name"
+          },
+          "provider": "user_name",
+          "strategy": "faker",
+          "unique": true,
+          "max_length": 50
+        },
+        "password": {
+          "parameters": {
+            "provider": "password"
+          },
+          "provider": "password",
+          "strategy": "faker",
+          "max_length": 255
+        },
+        "full_name": {
+          "parameters": {
+            "provider": "name"
+          },
+          "provider": "name",
+          "strategy": "faker",
+          "max_length": 100
+        },
+        "email": {
+          "parameters": {
+            "provider": "email"
+          },
+          "provider": "email",
+          "strategy": "faker",
+          "unique": true,
+          "max_length": 100
+        },
+        "created_at": {
+          "parameters": {
+            "start": "2020-01-01T00:00:00",
+            "end": "2025-12-31T23:59:59"
+          },
+          "start": "2020-01-01T00:00:00",
+          "end": "2025-12-31T23:59:59",
+          "strategy": "timestamp_range",
+          "min": "2020-01-01T00:00:00",
+          "max": "2025-12-31T23:59:59"
+        }
+      },
+      "row_count": 36
+    },
+    "products": {
+      "columns": {
+        "product_id": {
+          "strategy": "sequence"
+        },
+        "product_name": {
+          "parameters": {
+            "provider": "word"
+          },
+          "provider": "word",
+          "strategy": "faker",
+          "max_length": 100
+        },
+        "category_id": {
+          "parameters": {
+            "references": "categories.category_id"
+          },
+          "references": "categories.category_id",
+          "strategy": "fk"
+        },
+        "unit_price": {
+          "parameters": {
+            "min": 1.0,
+            "max": 1000.0
+          },
+          "min": 1.0,
+          "max": 1000.0,
+          "strategy": "numeric_range"
+        },
+        "stock": {
+          "parameters": {
+            "min": 0,
+            "max": 500
+          },
+          "min": 0,
+          "max": 500,
+          "strategy": "numeric_range"
+        }
+      },
+      "row_count": 54
+    },
+    "order_items": {
+      "columns": {
+        "order_item_id": {
+          "strategy": "sequence"
+        },
+        "order_id": {
+          "parameters": {
+            "references": "orders.order_id"
+          },
+          "references": "orders.order_id",
+          "strategy": "fk"
+        },
+        "product_id": {
+          "parameters": {
+            "references": "products.product_id"
+          },
+          "references": "products.product_id",
+          "strategy": "fk"
+        },
+        "quantity": {
+          "parameters": {
+            "min": 1,
+            "max": 10
+          },
+          "min": 1,
+          "max": 10,
+          "strategy": "numeric_range"
+        },
+        "price": {
+          "parameters": {
+            "expression": "quantity * unit_price"
+          },
+          "expression": "quantity * unit_price",
+          "strategy": "constant",
+          "value": 0
+        },
+        "discount": {
+          "parameters": {
+            "min": 0.0,
+            "max": 0.5
+          },
+          "min": 0.0,
+          "max": 0.5,
+          "strategy": "numeric_range"
+        }
+      },
+      "row_count": 54
+    },
+    "orders": {
+      "columns": {
+        "order_id": {
+          "strategy": "sequence"
+        },
+        "user_id": {
+          "parameters": {
+            "references": "users.user_id"
+          },
+          "references": "users.user_id",
+          "strategy": "fk"
+        },
+        "order_date": {
+          "parameters": {
+            "start": "2020-01-01T00:00:00",
+            "end": "2025-12-31T23:59:59"
+          },
+          "start": "2020-01-01T00:00:00",
+          "end": "2025-12-31T23:59:59",
+          "strategy": "timestamp_range",
+          "min": "2020-01-01T00:00:00",
+          "max": "2025-12-31T23:59:59"
+        },
+        "status": {
+          "parameters": {
+            "values": [
+              "Pending",
+              "Shipped",
+              "Delivered",
+              "Cancelled"
+            ]
+          },
+          "values": [
+            "Pending",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ],
+          "strategy": "uniform_choice"
+        }
+      },
+      "row_count": 45
+    },
+    "payments": {
+      "columns": {
+        "payment_id": {
+          "strategy": "sequence"
+        },
+        "order_id": {
+          "parameters": {
+            "references": "orders.order_id"
+          },
+          "references": "orders.order_id",
+          "strategy": "fk"
+        },
+        "amount": {
+          "parameters": {
+            "min": 0.0,
+            "max": 10000.0
+          },
+          "min": 0.0,
+          "max": 10000.0,
+          "strategy": "constant",
+          "value": 0
+        },
+        "payment_date": {
+          "parameters": {
+            "start": "2020-01-01T00:00:00",
+            "end": "2025-12-31T23:59:59"
+          },
+          "start": "2020-01-01T00:00:00",
+          "end": "2025-12-31T23:59:59",
+          "strategy": "timestamp_range",
+          "min": "2020-01-01T00:00:00",
+          "max": "2025-12-31T23:59:59"
+        },
+        "payment_method": {
+          "parameters": {
+            "values": [
+              "Card",
+              "UPI",
+              "Wallet",
+              "COD"
+            ]
+          },
+          "values": [
+            "Card",
+            "UPI",
+            "Wallet",
+            "COD"
+          ],
+          "strategy": "uniform_choice"
+        },
+        "status": {
+          "parameters": {
+            "values": [
+              "Success",
+              "Pending",
+              "Failed"
+            ]
+          },
+          "values": [
+            "Success",
+            "Pending",
+            "Failed"
+          ],
+          "strategy": "uniform_choice"
+        }
+      },
+      "row_count": 45
+    },
+    "shipping": {
+      "columns": {
+        "shipping_id": {
+          "strategy": "sequence"
+        },
+        "order_id": {
+          "parameters": {
+            "references": "orders.order_id"
+          },
+          "references": "orders.order_id",
+          "strategy": "fk"
+        },
+        "shipping_address": {
+          "parameters": {
+            "provider": "address"
+          },
+          "provider": "address",
+          "strategy": "faker",
+          "max_length": 255
+        },
+        "shipped_date": {
+          "parameters": {
+            "start": "2020-01-01T00:00:00",
+            "end": "2025-12-31T23:59:59"
+          },
+          "start": "2020-01-01T00:00:00",
+          "end": "2025-12-31T23:59:59",
+          "strategy": "timestamp_range",
+          "min": "2020-01-01T00:00:00",
+          "max": "2025-12-31T23:59:59"
+        },
+        "delivery_date": {
+          "parameters": {
+            "start": "2020-01-01T00:00:00",
+            "end": "2025-12-31T23:59:59"
+          },
+          "start": "2020-01-01T00:00:00",
+          "end": "2025-12-31T23:59:59",
+          "strategy": "timestamp_range",
+          "min": "2020-01-01T00:00:00",
+          "max": "2025-12-31T23:59:59"
+        },
+        "carrier": {
+          "parameters": {
+            "values": [
+              "FedEx",
+              "DHL",
+              "UPS"
+            ]
+          },
+          "values": [
+            "FedEx",
+            "DHL",
+            "UPS"
+          ],
+          "strategy": "uniform_choice"
+        },
+        "shipping_status": {
+          "parameters": {
+            "values": [
+              "Delivered",
+              "In Transit",
+              "Pending"
+            ]
+          },
+          "values": [
+            "Delivered",
+            "In Transit",
+            "Pending"
+          ],
+          "strategy": "uniform_choice"
+        }
+      },
+      "row_count": 27
+    }
+  },
+  "version": "2.1",
+  "metadata": {},
+  "config": {
+    "default_batch_size": 10000
+  }
+}
